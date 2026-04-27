@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card bg-primary text-white p-4 shadow-sm border-0 mb-3">
+            <h5>Total Volume Moved</h5>
+            <h2>{{ total_volume }} kg</h2>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-dark text-white p-4 shadow-sm border-0 mb-3">
+            <h5>Total Points</h5>
+            <h2>{{ user.points }} XP</h2>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-success text-white p-4 shadow-sm border-0 mb-3">
+            <h5>Current Rank</h5>
+            <h2>{{ user.level }}</h2>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm p-4">
+    <h4>Volume Analytics (Last 10 Sets)</h4>
+    <canvas id="progressChart" width="400" height="150"></canvas>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('progressChart').getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: {{ labels|tojson }},
+                datasets: [{
+                    label: 'Volume (Sets x Reps x Weight)',
+                    data: {{ volumes|tojson }},
+                    borderColor: '#0d6efd',
+                    backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                    fill: true,
+                    tension: 0.3
+                }]
+            }
+        });
+    });
+</script>
+{% endblock %}

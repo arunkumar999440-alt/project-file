@@ -1,0 +1,5 @@
+body { font-family: 'Inter', sans-serif; }
+.card { border-radius: 15px; transition: transform 0.2s; }
+.card:hover { transform: translateY(-5px); }
+.btn { border-radius: 10px; font-weight: 600; }
+.navbar { border-bottom: 3px solid rgba(0,0,0,0.1); }

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2 class="display-5">Welcome, {{ user.name }}! 👋</h2>
+        <p class="text-muted">Here is your daily fitness summary.</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- BMI Card -->
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100 text-center p-3">
+            <div class="card-body">
+                <i class="fas fa-weight fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">BMI Index</h5>
+                <h2 class="fw-bold">{{ bmi }}</h2>
+                <span class="badge bg-info">
+                    {% if bmi < 18.5 %} Underweight {% elif bmi < 25 %} Normal {% else %} Overweight {% endif %}
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calories Card -->
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100 text-center p-3">
+            <div class="card-body">
+                <i class="fas fa-fire fa-3x text-danger mb-3"></i>
+                <h5 class="card-title">Target Calories</h5>
+                <h2 class="fw-bold">{{ calories }} <small class="fs-6 text-muted">kcal</small></h2>
+                <p class="text-uppercase small fw-bold text-muted">Goal: {{ user.goal }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level Card -->
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100 text-center p-3">
+            <div class="card-body">
+                <i class="fas fa-trophy fa-3x text-warning mb-3"></i>
+                <h5 class="card-title">Fitness Level</h5>
+                <h2 class="fw-bold">{{ user.level }}</h2>
+                <p class="text-muted">{{ user.points }} XP Points</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card border-0 shadow-sm p-4">
+            <h4 class="mb-4">Recommended Macronutrients</h4>
+            <div class="row text-center">
+                <div class="col-4">
+                    <div class="p-3 bg-light rounded">
+                        <h5 class="text-primary">{{ protein }}g</h5>
+                        <small>Protein</small>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="p-3 bg-light rounded">
+                        <h5 class="text-success">{{ carbs }}g</h5>
+                        <small>Carbs</small>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="p-3 bg-light rounded">
+                        <h5 class="text-warning">{{ fats }}g</h5>
+                        <small>Fats</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
